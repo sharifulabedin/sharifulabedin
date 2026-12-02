@@ -3,8 +3,8 @@
    ========================================================================== */
 
 import { PROFILE } from './data/profile.js';
-import { FLAGSHIP_WORKS } from './data/projects.js';
 import { initSketchfabLab } from './components/sketchfabLab.js';
+import { initWorksShowcase } from './components/worksShowcase.js';
 import { initContactDispatch } from './components/contactDispatch.js';
 import { initCommandPalette } from './components/commandPalette.js';
 import { initPortfolioMicroInteractions } from './components/microInteractions.js';
@@ -56,7 +56,7 @@ function initThemeRocker() {
   return { toggleTheme };
 }
 
-function renderDynamicSections(sketchfabLabRef) {
+function renderDynamicSections() {
   // 1. Telemetry Matrix
   const telemetryEl = document.getElementById('hero-telemetry-matrix');
   if (telemetryEl) {
@@ -106,55 +106,6 @@ function renderDynamicSections(sketchfabLabRef) {
       `
       )
       .join('');
-  }
-
-  // 3. Flagship Works
-  const worksEl = document.getElementById('flagship-works-grid');
-  if (worksEl) {
-    worksEl.innerHTML = FLAGSHIP_WORKS.map(
-      (w) => `
-        <article class="work-card nb-slab--interactive" id="work-${w.id}">
-          <div class="work-card__plate">
-            <img src="${w.image}" alt="${w.imageAlt}" loading="lazy" decoding="async" />
-            <div class="work-card__stamps">
-              <span class="spec-tag" style="background:#0D0D0D;color:#F4F0EA;border-color:#F4F0EA;">${w.code}</span>
-              <span class="spec-tag ${w.badgeVariant}">${w.badge}</span>
-            </div>
-          </div>
-          <div class="work-card__content">
-            <div>
-              <div class="work-card__org">${w.org}</div>
-              <h3 class="work-card__title">${w.title}</h3>
-              <div class="work-card__subtitle">${w.subtitle}</div>
-              <p class="work-card__desc">${w.description}</p>
-              <div class="work-card__stack">
-                ${w.stack.map((s) => `<span class="spec-tag">${s}</span>`).join('')}
-              </div>
-            </div>
-            <div class="work-card__foot">
-              <a
-                href="${w.primaryUrl}"
-                target="_blank"
-                rel="noopener"
-                class="nb-btn nb-btn--sm nb-btn--primary"
-                id="work-link-${w.id}"
-              >${w.primaryLabel}</a>
-              ${
-                w.youtubeEmbedId
-                  ? `<button type="button" class="nb-btn nb-btn--sm nb-btn--yellow" data-play-showreel="${w.youtubeEmbedId}" id="play-showreel-btn">PLAY INLINE ▶</button>`
-                  : ''
-              }
-            </div>
-          </div>
-        </article>
-      `
-    ).join('');
-
-    worksEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-play-showreel]');
-      if (!btn) return;
-      sketchfabLabRef.current?.openYoutubeShowreel(btn.dataset.playShowreel);
-    });
   }
 
   // 4. Technical Arsenal (4-Column Desktop Grid / 4-Tab Mobile Switcher)
@@ -365,17 +316,20 @@ function bootPortfolio() {
   const sketchfabLabRef = { current: null };
 
   const { toggleTheme } = initThemeRocker();
-  renderDynamicSections(sketchfabLabRef);
+  renderDynamicSections();
   initMobileDrawer();
   initHeroPortrait();
 
   const sketchfabLab = initSketchfabLab();
   sketchfabLabRef.current = sketchfabLab;
 
+  const worksShowcase = initWorksShowcase({ sketchfabLabRef, showToast });
+
   const { copyEmail, openBriefDrawer } = initContactDispatch(showToast);
   const disclosureApi = initPortfolioMicroInteractions(showToast);
   initCommandPalette({
     sketchfabLab,
+    worksShowcase,
     toggleTheme,
     copyEmail,
     openBriefDrawer,

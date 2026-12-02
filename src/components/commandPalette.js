@@ -4,11 +4,12 @@
 
 import { PROFILE } from '../data/profile.js';
 import { SKETCHFAB_MODELS } from '../data/models.js';
-import { FLAGSHIP_WORKS } from '../data/projects.js';
+import { WORK_CATEGORIES, FLAGSHIP_WORKS } from '../data/projects.js';
 import { openAnimatedDialog, closeAnimatedDialog, prefersReducedMotion } from './microInteractions.js';
 
 export function initCommandPalette({
   sketchfabLab,
+  worksShowcase,
   toggleTheme,
   copyEmail,
   openBriefDrawer,
@@ -67,27 +68,36 @@ export function initCommandPalette({
       keywords: 'dark light mode paper ink theme toggle',
       run: () => toggleTheme(),
     },
+    ...WORK_CATEGORIES.map((cat) => ({
+      title: `Filter Works Category: ${cat.label}`,
+      cat: 'CATEGORY',
+      keywords: `filter category works ${cat.id} ${cat.label} ${cat.description}`,
+      run: () => {
+        worksShowcase?.setCategory(cat.id, {
+          animate: true,
+          syncUrl: true,
+          scroll: true,
+          announce: true,
+        });
+      },
+    })),
+    ...FLAGSHIP_WORKS.map((w) => ({
+      title: `Open Work: ${w.title} (${w.org})`,
+      cat: 'WORK',
+      keywords: `${w.code} ${w.title} ${w.org} ${w.stack.join(' ')} ${w.categories.join(' ')}`,
+      run: () => {
+        if (worksShowcase) {
+          worksShowcase.focusWork(w.id);
+        } else {
+          document.getElementById(`work-${w.id}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+        }
+      },
+    })),
     ...SKETCHFAB_MODELS.map((m) => ({
       title: `Inspect Sketchfab 3D: ${m.title} (${m.faces} Tris)`,
       cat: 'SKETCHFAB',
       keywords: `${m.code} ${m.title} ${m.tags.join(' ')} ${m.category}`,
       run: () => sketchfabLab?.selectSketchfabByUid(m.uid),
-    })),
-    ...FLAGSHIP_WORKS.map((w) => ({
-      title: `Open Flagship Work: ${w.title} (${w.org})`,
-      cat: 'PROJECT',
-      keywords: `${w.code} ${w.title} ${w.org} ${w.stack.join(' ')}`,
-      run: () => {
-        const card = document.getElementById(`work-${w.id}`);
-        const grid = document.getElementById('flagship-works-grid');
-        if (card && grid && grid.scrollWidth > grid.clientWidth + 4) {
-          grid.scrollTo({
-            left: Math.max(0, card.offsetLeft - grid.offsetLeft),
-            behavior: scrollBehavior(),
-          });
-        }
-        card?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
-      },
     })),
     ...PROFILE.arsenal.map((col, idx) => ({
       title: `Technical Arsenal: ${col.category} (${col.items[0]})`,
