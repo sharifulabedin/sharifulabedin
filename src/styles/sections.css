@@ -1160,7 +1160,76 @@
   border-top: 1.5px solid var(--border-subtle);
 }
 
-/* 6. Flagship Works Rounded Dossier Cards */
+/* 6. Categorized Works Showcase & Rounded Dossier Cards */
+.works-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.works-filter-bar {
+  gap: 9px;
+}
+
+.works-filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.works-filter-tab__count {
+  opacity: 0.72;
+  font-size: 0.72rem;
+}
+
+.works-filter-tab.is-active .works-filter-tab__count {
+  opacity: 1;
+}
+
+.works-filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border: var(--border-std);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.works-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+.works-summary__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.works-summary__desc {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
 .works-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1175,6 +1244,13 @@
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-card.mi-filter-in {
+    animation: mi-filter-card-in var(--dur-normal) var(--ease-out-quart) both;
+    animation-delay: var(--stagger-delay, 0ms);
+  }
 }
 
 .work-card__plate {
@@ -1217,6 +1293,44 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+}
+
+.work-card__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.work-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out-back),
+              box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-cat-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0px var(--shadow-color);
+  }
+}
+
+.work-cat-chip:active {
+  transform: translate(1px, 1px) scale(0.97);
+}
+
+.work-cat-chip.is-active {
+  box-shadow: 0 0 0 2px var(--border-ink);
 }
 
 .work-card__org {
@@ -2218,7 +2332,46 @@
     scroll-snap-type: none;
   }
 
-  /* SEC.03: Flagship Works Horizontal Scroll-Snap Rail */
+  /* SEC.03: Categorized Works Filter Strip & Horizontal Scroll-Snap Rail */
+  .works-toolbar {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .works-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .works-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .works-filter-tab {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+  .works-filter-meta {
+    padding: 10px 12px;
+    gap: 8px 12px;
+  }
+  .works-summary {
+    flex: 1 1 100%;
+    gap: 6px 10px;
+  }
+  .works-summary__desc {
+    font-size: 0.8125rem;
+  }
+  .work-card__cats {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .work-cat-chip {
+    font-size: 0.64rem;
+    padding: 2px 8px;
+  }
   .works-grid:not(.is-grid-expanded) {
     display: grid;
     grid-auto-flow: column;

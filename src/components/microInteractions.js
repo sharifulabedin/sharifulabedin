@@ -232,8 +232,6 @@ function initWorksHorizontalRail() {
   const viewAllBtn = document.getElementById('works-view-all-btn');
   if (!worksGrid) return;
 
-  const totalWorks = worksGrid.querySelectorAll('.work-card').length;
-
   function syncCounter() {
     if (!counterEl) return;
     const { current, total } = computeRailCounter(worksGrid, '.work-card');
@@ -242,6 +240,7 @@ function initWorksHorizontalRail() {
 
   function syncViewAllBtn() {
     if (!viewAllBtn) return;
+    const totalWorks = worksGrid.querySelectorAll('.work-card').length;
     const expanded = worksGrid.classList.contains('is-grid-expanded');
     viewAllBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     viewAllBtn.textContent = expanded
@@ -250,6 +249,11 @@ function initWorksHorizontalRail() {
   }
 
   worksGrid.addEventListener('scroll', syncCounter, { passive: true });
+  worksGrid.addEventListener('works:updated', () => {
+    syncViewAllBtn();
+    syncCounter();
+    window.dispatchEvent(new Event('scroll'));
+  });
   window.addEventListener('resize', syncCounter, { passive: true });
 
   viewAllBtn?.addEventListener('click', () => {

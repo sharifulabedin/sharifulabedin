@@ -191,6 +191,18 @@
   border-color: var(--border-ink);
 }
 
+.spec-tag--mint {
+  background: var(--accent-mint);
+  color: var(--accent-mint-fg);
+  border-color: #0D0D0D;
+}
+
+.spec-tag--coral {
+  background: var(--accent-coral);
+  color: var(--accent-coral-fg);
+  border-color: #0D0D0D;
+}
+
 /* Section Index Header Block */
 .section-head {
   display: flex;
