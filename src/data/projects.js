@@ -46,7 +46,7 @@ export const FLAGSHIP_WORKS = [
     description:
       'Constructed multi-era architectural environments, custom modular PBR props, interactive time-portal shaders, and baked lighting budgets inside Unreal Editor for Fortnite (UEFN).',
     image: '/images/temporal-nexus-spec.jpg',
-    imageAlt: 'Temporal Nexus isometric UEFN level design CAD schematic',
+    imageAlt: 'Fortnite: Temporal Nexus UEFN gameplay screenshot showing aerial parkour course over water',
     stack: ['UEFN', 'Unreal Engine 5', 'Modular Env Art', 'Verse / Logic'],
     primaryUrl: 'https://www.fortnite.com/@dreamerzlab/0777-5488-9071',
     primaryLabel: 'Open Fortnite Island ↗',
